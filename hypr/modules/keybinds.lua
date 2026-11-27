@@ -6,6 +6,35 @@
 local terminal    = "kitty"
 local fileManager = "dolphin"
 local menu        = "rofi -show drun"
+local _F
+
+
+local move_window = function(dir, pix)
+    local lut = {l = {-1, 0}, r = {1, 0}, u = {0, -1}, d = {0, 1}}
+    lut.left, lut.right, lut.up, lut.down = lut.l, lut.r, lut.u, lut.d
+    local m = lut[dir]
+    return function()
+        local args =
+            hl.get_active_window().floating and {x = m[1] * pix, y = m[2] * pix, relative = true} or {direction = dir}
+        hl.dispatch(hl.dsp.window.move(args))
+    end
+end
+
+local togglefloating = function()
+    local w = hl.get_active_window()
+    if not w then return end
+
+    local was_floating = w.floating
+
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+
+    if not was_floating then
+        hl.dispatch(hl.dsp.window.resize({ x = 850, y = 450, relative = false }))
+        hl.dispatch(hl.dsp.window.center())
+    end
+end
+
+
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -19,13 +48,12 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("brave"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("wlogout")) --logout menu, requires wlogout to be installed
-
+hl.bind(mainMod .. " + W", togglefloating)
 --wallpaper binds--
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.sh"))
 
@@ -52,9 +80,25 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
--- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- resize (repeating while held)
+_F = { repeating = true }
+hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.window.resize({ x = 30, y = 0, relative = true }), _F)
+hl.bind(mainMod .. " + SHIFT + LEFT", hl.dsp.window.resize({ x = -30, y = 0, relative = true }), _F)
+hl.bind(mainMod .. " + SHIFT + UP", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), _F)
+hl.bind(mainMod .. " + SHIFT + DOWN", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), _F)
+
+-- move (repeating); needs the move_window function from before
+hl.bind(mainMod .. " + SHIFT + CONTROL + LEFT", move_window("l", 30), _F)
+hl.bind(mainMod .. " + SHIFT + CONTROL + RIGHT", move_window("r", 30), _F)
+hl.bind(mainMod .. " + SHIFT + CONTROL + UP", move_window("u", 30), _F)
+hl.bind(mainMod .. " + SHIFT + CONTROL + DOWN", move_window("d", 30), _F)
+
+-- mouse drag and resize
+_F = { mouse = true }
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), _F)
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), _F)
+hl.bind(mainMod .. " + Z", hl.dsp.window.drag(), _F)
+hl.bind(mainMod .. " + X", hl.dsp.window.resize(), _F)
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })

@@ -4,6 +4,7 @@ THEMES="$HOME/.config/hypr/themes"
 THEME=$(cat "$THEMES/current")
 DIR="$THEMES/$THEME/wallpapers"
 CACHE="$HOME/.cache/wallpaper-thumbnails"
+STATE="$THEMES/$THEME/current-wallpaper"   
 
 mkdir -p "$CACHE"
 
@@ -30,6 +31,10 @@ else
         element-text { enabled: false; }
     '
 
+    cur=$(cat "$STATE" 2>/dev/null)                                       
+    sel=$(list | sort | grep -nxF -- "$cur" | head -n1 | cut -d: -f1)     
+    sel=$(( ${sel:-1} - 1 ))                                              
+
     name=$(while IFS= read -r f; do
         hash=$(printf '%s' "$f" | sha256sum | cut -d' ' -f1)
         thumb="$CACHE/$hash.jpg"
@@ -40,7 +45,7 @@ else
 
         printf '%s\0icon\x1f%s\n' "$(basename "$f")" "$thumb"
     done < <(list | sort) |
-        rofi -dmenu -show-icons -no-custom -theme-str "$LAYOUT")
+        rofi -dmenu -show-icons -no-custom -selected-row "$sel" -theme-str "$LAYOUT")   
 
     [ -z "$name" ] && exit 0
     img="$DIR/$name"
@@ -48,4 +53,5 @@ fi
 
 [ -z "$img" ] && exit 0
 
+echo "$img" > "$STATE"   
 awww img "$img" --transition-type center --transition-duration 1.5 --transition-fps 60

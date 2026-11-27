@@ -7,3 +7,6 @@
 !/kitty
 !/waybar
 !/source
+!/zsh
+/zsh/plugins/*
+/hypr/themes/*/current-wallpaper
