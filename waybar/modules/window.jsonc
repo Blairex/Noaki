@@ -1,0 +1,11 @@
+{
+  "hyprland/window": {
+    "format": "{title}",
+    "min-length": 20,
+    "max-length": 20,
+    "separate-outputs": true,
+    "rewrite": {
+      "^$": "\udb80\uddc4 Desktop"
+    }
+  }
+}

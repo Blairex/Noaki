@@ -1,0 +1,7 @@
+{
+  "custom/arch": {
+    "format": "\uf303",
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  }
+}

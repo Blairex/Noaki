@@ -1,0 +1,4 @@
+{
+  "tray": { "icon-size": 12, "spacing": 12 },
+  "custom/expand-icon": { "format": "\uf104", "tooltip": false }
+}

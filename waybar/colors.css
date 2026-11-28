@@ -8,3 +8,6 @@
 
 @define-color wb-hvr-bg #a6a6a6;
 @define-color wb-hvr-fg #262626;
+
+@define-color background @main-bg;
+@define-color foreground @main-fg;

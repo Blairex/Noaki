@@ -1,0 +1,11 @@
+{
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": "󰾫"
+    },
+    "tooltip-format-activated": "Sleep/lock blocked",
+    "tooltip-format-deactivated": "Sleep/lock allowed"
+  }
+}

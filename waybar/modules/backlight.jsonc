@@ -1,0 +1,10 @@
+{
+  "backlight": {
+    "rotate": 0,
+    "format": "{icon}",
+    "tooltip-format": "{percent}%",
+    "format-icons": ["󰃞", "󰃝", "󰃟", "󰃠"],
+    "scroll-step": 1,
+    "min-length": 2
+  }
+}

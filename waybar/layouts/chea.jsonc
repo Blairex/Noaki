@@ -1,0 +1,62 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "height": 24,
+  "margin-top": 0,
+  "margin-bottom": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 0,
+
+  "hyprland/workspaces#chea": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六"
+    },
+    "persistent-workspaces": {
+      "*": [1, 2, 3, 4, 5, 6]
+    }
+  },
+  "include": ["~/.config/waybar/modules/*.jsonc"],
+
+  "modules-left": ["group/left1", "group/left2", "group/left3"],
+  "modules-center": ["idle_inhibitor", "clock", "custom/updatespacman"],
+  "modules-right": ["group/right1", "group/right2", "group/right3"],
+
+  "group/left1": {
+    "orientation": "horizontal",
+    "modules": ["custom/arch"],
+  },
+  "group/left2": {
+    "orientation": "horizontal",
+    "modules": ["hyprland/workspaces#chea"],
+  },
+  "group/left3": {
+    "orientation": "horizontal",
+    "modules": ["mpris", "hyprland/window"],
+  },
+
+  "group/right1": {
+    "orientation": "horizontal",
+    "modules": ["network", "tray"],
+  },
+  "group/right2": {
+    "orientation": "horizontal",
+    "modules": [
+      "backlight",
+      "bluetooth",
+      "pulseaudio#output",
+      "power-profiles-daemon",
+    ],
+  },
+  "group/right3": {
+    "orientation": "horizontal",
+    "modules": ["memory", "cpu", "battery"],
+  },
+}
