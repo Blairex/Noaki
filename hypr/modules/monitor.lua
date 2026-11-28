@@ -9,3 +9,5 @@ hl.monitor({
 	position = "auto",
 	scale = "auto",
 })
+
+require("monitors")

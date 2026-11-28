@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 THEMES="$HOME/.config/hypr/themes"
 OUT="$HOME/.local/share/kio/servicemenus/set-wallpaper.desktop"
-SCRIPT="$HOME/.config/hypr/scripts/add-wallpaper.sh"
+SCRIPT="$HOME/.config/scripts/add-wallpaper.sh"
 mkdir -p "$(dirname "$OUT")"
 
 themes=$(find "$THEMES" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
@@ -22,5 +22,5 @@ for t in $themes; do ids+="wp_${t//[^A-Za-z0-9]/_};"; done
     echo "Name=$t"
     echo "Exec=$SCRIPT $t %f"
   done
-} > "$OUT"
+} >"$OUT"
 chmod +x "$OUT"

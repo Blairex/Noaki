@@ -3,10 +3,15 @@
 !/README.md
 !/hypr
 !/rofi
-/hypr/themes/*/wallpapers/
 !/kitty
 !/waybar
 !/source
 !/zsh
+!/scripts
+
+/hpyr/monitors.lua
+/hypr/monitors.conf
+/hypr/themes/*/wallpapers/
 /zsh/plugins/*
 /hypr/themes/*/current-wallpaper
+/hypr/themes/*/current
